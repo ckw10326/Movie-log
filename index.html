@@ -807,7 +807,7 @@
 
     async function init() {
       try {
-        const res = await fetch("./movies.jsonl", { cache: "no-store" });
+        const res = await fetch(`./movies.jsonl?v=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
         state.movies = text
