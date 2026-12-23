@@ -32,7 +32,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 13px;
+      font-size: 15px;
       line-height: 1.5;
     }
 
@@ -163,7 +163,7 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.8125rem;
+      font-size: 0.9375rem;
     }
 
     thead th {
@@ -329,7 +329,7 @@
 
     .modal {
       width: 100%;
-      max-width: 620px;
+      max-width: 680px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
@@ -422,7 +422,7 @@
     }
 
     .modal-section-title {
-      font-size: 0.76rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 6px;
@@ -434,7 +434,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.84rem;
+      font-size: 0.9375rem;
     }
 
     .douban-line {
@@ -452,10 +452,11 @@
     }
 
     .other-scores {
-      margin-top: 6px;
-      padding-top: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1px dashed var(--border);
-      font-size: 0.78rem;
+      font-size: 0.9375rem;
+      line-height: 1.6;
       color: var(--text-muted);
     }
 
@@ -470,9 +471,56 @@
     }
 
     .summary-block {
-      font-size: 0.85rem;
+      font-size: 1rem;
+      line-height: 1.75;
       color: var(--text);
       white-space: pre-wrap;
+    }
+    .conclusion-block {
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--text);
+      background: rgba(245, 197, 24, 0.08);
+      border-left: 4px solid #f5c518;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+    .star-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 6px 0;
+    }
+    .star-label {
+      min-width: 96px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .stars {
+      position: relative;
+      display: inline-block;
+      font-size: 1.25rem;
+      line-height: 1;
+      letter-spacing: 2px;
+      color: #3a4157;
+      white-space: nowrap;
+    }
+    .stars-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      overflow: hidden;
+      color: #f5c518;
+      white-space: nowrap;
+    }
+    .star-value {
+      font-size: 1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .badge-rating {
@@ -748,6 +796,33 @@
       }).join("");
     }
 
+    function starRow(label, score10, display) {
+      const pct = Math.max(0, Math.min(100, score10 * 10));
+      const stars = "★★★★★★★★★★";
+      return `<div class="star-row"><span class="star-label">${escapeHtml(label)}</span><span class="stars" role="img" aria-label="${escapeHtml(label)} ${escapeHtml(display)}"><span>${stars}</span><span class="stars-fill" style="width:${pct}%">${stars}</span></span><span class="star-value">${escapeHtml(display)}</span></div>`;
+    }
+
+    function buildStarRows(movie) {
+      const rows = [];
+      const text = movie.other_scores || "";
+      const rt = text.match(/爛番茄(?:影評人?)?\s*(\d+(?:\.\d+)?)\s*%/);
+      if (rt) rows.push(starRow("爛番茄影評", Number(rt[1]) / 10, rt[1] + "%"));
+      const rtAud = text.match(/(?:驗證觀眾|觀眾)\s*(\d+(?:\.\d+)?)\s*%/);
+      if (rtAud) rows.push(starRow("爛番茄觀眾", Number(rtAud[1]) / 10, rtAud[1] + "%"));
+      const imdb = text.match(/IMDb\s*(?:約\s*)?(\d+(?:\.\d+)?)/i);
+      if (imdb) rows.push(starRow("IMDb", Number(imdb[1]), imdb[1] + " / 10"));
+      if (movie.douban?.score != null) {
+        rows.push(starRow("豆瓣", Number(movie.douban.score), movie.douban.score + " / 10"));
+      } else if (text.includes("豆瓣未開分")) {
+        rows.push(starRow("豆瓣", 0, "未開分"));
+      }
+      const lb = text.match(/Letterboxd\s*(?:約\s*)?(\d+(?:\.\d+)?)/i);
+      if (lb) rows.push(starRow("Letterboxd", Number(lb[1]) * 2, lb[1] + " / 5"));
+      const mc = text.match(/Metacritic\s*(\d+(?:\.\d+)?)/i);
+      if (mc) rows.push(starRow("Metacritic", Number(mc[1]) / 10, mc[1] + " / 100"));
+      return rows.join("");
+    }
+
     function openModal(id) {
       const movie = (state.tab === "queries" ? state.queries : state.movies).find(m => String(m.id) === String(id));
       if (!movie) return;
@@ -756,6 +831,11 @@
       const doubanVotes = movie.douban?.votes;
       const doubanDist = movie.douban?.dist;
       const hasScoreBox = doubanScore != null || movie.other_scores;
+      const starRows = buildStarRows(movie);
+      const notes = movie.research_notes || "";
+      const conclusionSplit = notes.startsWith("結論：") ? notes.split(/\n\n+/) : null;
+      const conclusionText = conclusionSplit ? conclusionSplit[0] : "";
+      const notesRest = conclusionSplit ? conclusionSplit.slice(1).join("\n\n") : notes;
 
       document.getElementById("modalContent").innerHTML = `
         <button class="modal-close" id="modalCloseBtn" aria-label="關閉">×</button>
@@ -783,6 +863,7 @@
           <div class="modal-section">
             <div class="modal-section-title">平台評價</div>
             <div class="score-box">
+              ${starRows}
               ${doubanScore != null ? `
                 <div class="douban-line">
                   <span>豆瓣 ${escapeHtml(doubanScore)}</span>
@@ -798,7 +879,8 @@
         ${movie.research_notes ? `
           <div class="modal-section">
             <div class="modal-section-title">查詢補充</div>
-            <div class="summary-block">${escapeHtml(movie.research_notes)}</div>
+            ${conclusionText ? `<div class="conclusion-block">${escapeHtml(conclusionText)}</div>` : ""}
+            ${notesRest ? `<div class="summary-block">${escapeHtml(notesRest)}</div>` : ""}
           </div>
         ` : ""}
 
