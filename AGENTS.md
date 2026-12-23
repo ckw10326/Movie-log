@@ -18,7 +18,7 @@
 | 改規則／文件健檢 | 「通用條款」；先跟使用者討論，拍板才改 |
 | 任何寫入／push | 「同步對照表」「push 前檢查清單」必讀 |
 
-章節清單：通用條款／查重與省 Token／查評價／狀態流程／同步對照表／欄位表／討論與直接記錄／海報／網頁共識／push 前檢查清單／沒有寫入權限時／刪除、合併與更正／資料來源。
+章節清單：通用條款／查重與省 Token／查評價／狀態流程／同步對照表／欄位表／討論與直接記錄／海報與劇情簡介／網頁共識／push 前檢查清單／沒有寫入權限時／刪除、合併與更正／資料來源。
 
 ## 通用條款
 
@@ -58,6 +58,7 @@
 - **分數標查詢日期**：紀錄裡的分數是查詢當天的快照；引用舊紀錄時要標明查詢日期，不能把舊分數講成現在的分數。重新查詢就更新分數，舊結論留在查詢歷史。
 - **不爆雷**：歸納好評與負評重點時不講結局關鍵劇情；要講先標「以下有劇透」或先確認使用者已看過。
 - 好評與負評重點附來源連結（存 `sources`，一行一個連結）。
+- **查評價同時備齊三樣，不能只有分數**：劇情簡介 `synopsis`（100–180 字、不爆雷）、海報 `poster`（見「海報」章節）、觀看平台 `viewing_platform`（使用者有提到就記；沒提到、且要寫入紀錄時順口問一句在哪個平台看／打算在哪看，不要猜）。2026-12-23 曾發生整批新增只有評價、沒海報沒簡介，使用者點開詳情看得愣住，不得重演。
 
 ### 呈現格式（對話回覆與 `rating_notes` 同一份文字）
 
@@ -107,7 +108,7 @@
 |---|---|---|
 | 新增查詢紀錄 | `queries.jsonl` append 一行（id 用取號機 `next_query_id`） | 加一行「查詢」；取號機加一 |
 | 重複查詢 | 更新該筆結論、評價欄位與 `rating_notes`，`history` 加一筆，`last_queried_at` 與 `updated_at` 更新 | 同步該行結論與豆瓣分數 |
-| 升級待看 | 查詢紀錄的片名／原文名／英文名／年份／導演／台灣上映日／海報／評價欄位／`rating_notes`／`research_notes`／`sources`／`viewing_platform` 帶入 `movies.jsonl` 新行（id 用 `next_movie_id`，`watch_status: "待看"`、`watched: false`、`recorded_date` 填當天、`rating_lookup_date` 填原 `last_queried_at`）；查詢紀錄結論改 `已升級`，記 `upgraded_to_movie_id`，保留不刪 | 查詢行改成正式行；取號機加一 |
+| 升級待看 | 查詢紀錄的片名／原文名／英文名／年份／導演／台灣上映日／海報／`synopsis`／評價欄位／`rating_notes`／`research_notes`／`sources`／`viewing_platform` 帶入 `movies.jsonl` 新行（id 用 `next_movie_id`，`watch_status: "待看"`、`watched: false`、`recorded_date` 填當天、`rating_lookup_date` 填原 `last_queried_at`）；查詢紀錄結論改 `已升級`，記 `upgraded_to_movie_id`，保留不刪 | 查詢行改成正式行；取號機加一 |
 | 新增正式片單（直接列入待看／看過） | `movies.jsonl` append 一行（id 用 `next_movie_id`） | 加一行「正式」；取號機加一 |
 | 看完／改狀態／改片名或年份／補心得評價 | 只改 `movies.jsonl` 對應 id 那行，更新 `updated_at` | 同步該行有變動的欄位 |
 | 刪除 | 刪資料行 | 刪索引行；取號機不退回 |
@@ -130,6 +131,8 @@
 - `watch_status`（string）：`看過` 或 `待看`
 - `watched`（boolean）：與 `watch_status` 一致（看過＝`true`，待看＝`false`）
 - `updated_at`（string）：最後更新日期
+- `synopsis`（string）：劇情簡介（定義見選填表；新增時必填，舊紀錄缺的順手補）
+- `poster`（string）：海報圖片網址（新增時必填，真的找不到才省略並在 `research_notes` 說明、回報使用者）
 
 選填：
 
@@ -144,10 +147,10 @@
 - `user_recollection`（string）：使用者的劇情回憶原話
 - `user_notes`（string）：使用者的觀後心得
 - `summary`（string）：AI 整理的討論重點
-- `synopsis`（string）：劇情簡介（100–180 字，不爆雷結局）。新增正式片單與查詢紀錄時必填，海報也必填（公開可直連圖片 URL，優先 Wikimedia／TMDB；真的找不到才省略並在 research_notes 說明）——使用者點開詳情要能看到海報與劇情，不能只有評價
+- `synopsis`（string）：劇情簡介（100–180 字，不爆雷結局，自己改寫不複製來源原文）。新增正式片單與查詢紀錄時必填——使用者點開詳情要能看到海報與劇情，不能只有評價
 - `plot_outline`（string）：結構化故事整理（網頁彈窗預設摺疊）
 - `related_movies`（array）：跨片連結，字串陣列，每句推薦一部並說明理由
-- `poster`（string）：海報圖片網址（僅於彈窗開啟時載入）
+- `poster`（string）：海報圖片網址（僅於彈窗開啟時載入；公開可直連 URL，優先 Wikimedia／TMDB，來源見「海報」章節）
 - `douban`（object）：`{"score": 8.0, "votes": 140000, "dist": "5星…%", "url": "https://movie.douban.com/subject/…", "short_comments": 1234}`；未開分時 `score: null`，其餘子欄位知道才填
 - `platform_scores`（object）：結構化平台分數，見下
 - `other_scores`（string）：一行文字摘要給人看（各平台分數＋人數）
@@ -170,9 +173,11 @@
 - `first_queried_at`（string）：第一次查詢日期
 - `last_queried_at`（string）：最後查詢日期
 - `updated_at`（string）：最後更新日期
+- `synopsis`（string）：劇情簡介（同正式片單定義，新增時必填）
+- `poster`（string）：海報圖片網址（新增時必填，找不到的處理同正式片單）
 - `history`（array）：查詢歷史，每筆 `{"date": "YYYY-MM-DD", "question": "問題摘要（去識別，不逐字存原話）", "conclusion": "未定", "ai": "AI 名稱", "summary": "該次結論摘要"}`
 
-選填：`original_title`、`english_title`、`original_user_title`、`year`、`director`、`taiwan_release_date`、`poster`、`douban`、`platform_scores`、`other_scores`、`rating_notes`、`research_notes`、`sources`、`viewing_platform`、`synopsis`（查詢紀錄＝可以在哪個平台看，其餘定義同正式片單），以及：
+選填：`original_title`、`english_title`、`original_user_title`、`year`、`director`、`taiwan_release_date`、`douban`、`platform_scores`、`other_scores`、`rating_notes`、`research_notes`、`sources`、`viewing_platform`（查詢紀錄＝可以在哪個平台看，其餘定義同正式片單），以及：
 
 - `upgraded_to_movie_id`（number）：升級後對應的正式片單 id
 - `former_movie_id`（number）：舊資料搬移留下的痕跡（該片曾在正式片單的舊 id），只保留、不新寫
@@ -209,11 +214,12 @@
 - 使用者分批提供資料並指示「先不要寫入」時，先暫存於對話，待補充完整並確認後再一次寫入。
 - **討論風格**：防劇透優先（涉及結局或關鍵反轉先標「以下有劇透」或先確認已看完）；承接使用者的個人觀點，補充網友解讀、導演／原著訪談（盡量附來源連結）與跨片主題連結；協助影評寫作時依四原則：先下結論、用具體畫面撐觀點、少用抽象形容詞、一段只講一件事。
 
-## 海報
+## 海報與劇情簡介（新增必填）
 
-- 新增正式片單與查詢紀錄時，順手抓一張公開可顯示的海報圖片網址（優先支援跨站顯示、無防盜鏈阻擋的來源，如 NeoDB、Wikimedia 等），驗證連結可開啟（HTTP 200）後寫入 `poster`。
-- 升級待看時沿用查詢紀錄的海報，不重抓。
-- 抓不到就省略該欄位，不硬湊來路不明的圖片，之後有機會再補。
+- 新增正式片單與查詢紀錄時，海報與劇情簡介都是必填，跟評價同一輪備齊，不可先寫評價、之後再說。
+- 海報抓一張公開可顯示的圖片網址（優先支援跨站顯示、無防盜鏈阻擋的來源，如 Wikimedia、TMDB、NeoDB），驗證連結可開啟後寫入 `poster`；網址必須來自查到的來源，不可自己拼湊路徑猜測。
+- 升級待看／看過時沿用查詢紀錄的海報與簡介，不重抓。
+- 真的找不到可直連海報：省略 `poster`，但要在 `research_notes` 寫明找不到的原因，並在回報使用者時明說哪幾部缺海報，不可默默省略、不硬湊來路不明的圖片。
 
 ## 網頁共識
 
@@ -223,7 +229,7 @@
 - 主畫面維持表格格式，字體至少 15px，**不顯示海報縮圖與長篇內容**。
 - 詳情彈窗正文 16px；`rating_notes` 以「結論：」開頭的第一段以 18px 粗體加底色突出顯示；`research_notes` 在評價筆記之後分開顯示。
 - 平台評價視覺化：真正的分數（IMDb、豆瓣／10，Letterboxd／5，Metacritic／100）統一畫成 10 顆星填色並標原始分數與滿分；爛番茄的 % 是好評比例、不是分數，**禁用星星**，改用比例長條（白線標 60% 好評門檻）並標「% 好評」，避免誤讀成 7.8／8.9 分。數字來源是 `platform_scores` 結構化欄位。
-- 海報與詳細內容（含個人推薦度、主演、平台評價、心得、討論重點、跨片連結）僅在點擊該列彈出詳細視窗（Modal）時才載入顯示。
+- 海報與詳細內容僅在點擊該列彈出詳細視窗（Modal）時才載入顯示；詳情順序：海報與基本資料 → 觀看平台 → 劇情簡介 → 平台評價 → 心得／討論重點。
 - 結構化故事整理（`plot_outline`）預設摺疊收合，點擊後才展開。
 
 ## push 前檢查清單
@@ -235,8 +241,9 @@ push 是昂貴步驟（每次需使用者同意＋一輪讀回回報）。同一
 1. 先同步最新版再改；遇到衝突停下來問使用者，不硬蓋別人的修改。
 2. 資料沒壞：每一行都是合法 JSON、id 不重複、必填欄位齊全。
 3. `index.txt` 與資料檔一致：每行對得上，沒有多、沒有少，取號機數字正確。
-4. 格式對得上網頁：`rating_notes` 以「結論：」開頭且結論段後空一行；`platform_scores` 數字在合理範圍（百分比 0–100、IMDb／豆瓣 0–10、Letterboxd 0–5、Metacritic 0–100）。
-5. 一次 push，push 後讀回確認，並確認電影牆網頁更新後，再回報使用者完成。
+4. 新增／升級的每部都有 `synopsis` 與 `poster`（缺海報的已在 `research_notes` 說明）；使用者提過平台的都有 `viewing_platform`。
+5. 格式對得上網頁：`rating_notes` 以「結論：」開頭且結論段後空一行；`platform_scores` 數字在合理範圍（百分比 0–100、IMDb／豆瓣 0–10、Letterboxd 0–5、Metacritic 0–100）。
+6. 一次 push，push 後讀回確認，並確認電影牆網頁更新後，再回報使用者完成。
 
 ## 沒有寫入權限時
 
@@ -249,6 +256,9 @@ push 是昂貴步驟（每次需使用者同意＋一輪讀回回報）。同一
 原文片名／英文片名／導演：
 日期／AI：
 問題或心得摘要：
+劇情簡介（100–180 字、不爆雷）：
+海報圖片網址：
+觀看平台（MOD／Netflix／電影院，不知道寫「未確認」）：
 豆瓣（分數／人數／星等分布／短評數）：
 其他平台（分數／人數）：
 評價筆記或心得內容：
