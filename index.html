@@ -548,6 +548,11 @@
       <div class="stats" id="stats"></div>
     </header>
 
+    <div class="filter-group" id="tabGroup" style="margin-bottom:12px;">
+      <button class="btn active" data-tab="movies">🎬 電影紀錄</button>
+      <button class="btn" data-tab="queries">🔎 電影查詢</button>
+    </div>
+
     <div class="controls">
       <div class="search-box">
         <input id="searchInput" type="search" placeholder="搜尋片名、原文片名、導演或心得..." />
@@ -559,6 +564,7 @@
         <button class="btn" data-filter="pending">待確認</button>
       </div>
       <select id="sortSelect" aria-label="排序方式">
+        <option value="updated-desc" selected>最近更新（新→舊）</option>
         <option value="id-asc">編號（舊→新）</option>
         <option value="id-desc">編號（新→舊）</option>
         <option value="douban-desc">豆瓣分數（高→低）</option>
@@ -574,9 +580,9 @@
             <th>片名</th>
             <th class="col-year">年份</th>
             <th class="col-director">導演</th>
-            <th class="col-status">狀態</th>
+            <th class="col-status" id="statusHeader">狀態</th>
             <th class="col-score">豆瓣</th>
-            <th class="col-updated">更新</th>
+            <th class="col-updated" id="updatedHeader">更新</th>
           </tr>
         </thead>
         <tbody id="movieTbody">
@@ -593,9 +599,11 @@
   <script>
     const state = {
       movies: [],
+      queries: [],
+      tab: "movies",
       filter: "all",
       query: "",
-      sort: "id-asc"
+      sort: "updated-desc"
     };
 
     function escapeHtml(str) {
@@ -627,7 +635,19 @@
       return `<div class="${className}"><span class="thumb-fallback">${fallback}</span></div>`;
     }
 
-    function renderStats(movies) {
+    function renderStats() {
+      if (state.tab === "queries") {
+        const total = state.queries.length;
+        const undecided = state.queries.filter(m => m.conclusion === "未定").length;
+        const promoted = state.queries.filter(m => m.conclusion === "已升級").length;
+        document.getElementById("stats").innerHTML = `
+          <span class="stat-pill">查詢紀錄<strong>${total}</strong></span>
+          <span class="stat-pill">未定<strong>${undecided}</strong></span>
+          ${promoted > 0 ? `<span class="stat-pill">已升級<strong>${promoted}</strong></span>` : ""}
+        `;
+        return;
+      }
+      const movies = state.movies;
       const total = movies.length;
       const watched = movies.filter(m => m.watched).length;
       const unwatched = total - watched;
@@ -643,10 +663,13 @@
 
     function getFilteredMovies() {
       const q = state.query.trim().toLowerCase();
-      let list = state.movies.filter(m => {
-        if (state.filter === "watched" && !m.watched) return false;
-        if (state.filter === "unwatched" && m.watched) return false;
-        if (state.filter === "pending" && m.status === "已確認") return false;
+      const source = state.tab === "queries" ? state.queries : state.movies;
+      let list = source.filter(m => {
+        if (state.tab === "movies") {
+          if (state.filter === "watched" && !m.watched) return false;
+          if (state.filter === "unwatched" && m.watched) return false;
+          if (state.filter === "pending" && m.status === "已確認") return false;
+        }
         if (!q) return true;
 
         const haystack = [
@@ -656,7 +679,9 @@
           m.year,
           m.user_notes,
           m.summary,
-          m.other_scores
+          m.other_scores,
+          m.conclusion,
+          m.research_notes
         ]
           .filter(Boolean)
           .join(" ")
@@ -664,7 +689,11 @@
         return haystack.includes(q);
       });
 
+      const dateOf = m => m.last_queried_at || m.updated_at || "";
       return [...list].sort((a, b) => {
+        if (state.sort === "updated-desc") {
+          return dateOf(b).localeCompare(dateOf(a)) || (b.id || 0) - (a.id || 0);
+        }
         if (state.sort === "id-desc") return (b.id || 0) - (a.id || 0);
         if (state.sort === "douban-desc") {
           const sa = a.douban?.score ?? -1;
@@ -705,20 +734,22 @@
             <td class="col-year">${m.year ? escapeHtml(m.year) : "-"}</td>
             <td class="col-director">${m.director ? escapeHtml(m.director) : "-"}</td>
             <td class="col-status">
-              <span class="badge ${m.watched ? "badge-watched" : "badge-unwatched"}">${m.watched ? "已看" : "未看"}</span>
-              ${m.status && m.status !== "已確認" ? `<span class="badge badge-pending">${escapeHtml(m.status)}</span>` : ""}
+              ${state.tab === "queries"
+                ? `<span class="badge ${m.conclusion === "已升級" ? "badge-watched" : "badge-unwatched"}">${escapeHtml(m.conclusion || "未定")}</span>`
+                : `<span class="badge ${m.watched ? "badge-watched" : "badge-unwatched"}">${escapeHtml(m.watch_status || (m.watched ? "看過" : "未看"))}</span>
+              ${m.status && m.status !== "已確認" ? `<span class="badge badge-pending">${escapeHtml(m.status)}</span>` : ""}`}
             </td>
             <td class="col-score">
               ${doubanScore != null ? `<span class="score-val">${escapeHtml(doubanScore)}</span>` : `<span class="score-empty">-</span>`}
             </td>
-            <td class="col-updated" style="color: var(--text-muted); white-space: nowrap;">${escapeHtml(m.updated_at || "-")}</td>
+            <td class="col-updated" style="color: var(--text-muted); white-space: nowrap;">${escapeHtml(m.last_queried_at || m.updated_at || "-")}</td>
           </tr>
         `;
       }).join("");
     }
 
     function openModal(id) {
-      const movie = state.movies.find(m => String(m.id) === String(id));
+      const movie = (state.tab === "queries" ? state.queries : state.movies).find(m => String(m.id) === String(id));
       if (!movie) return;
 
       const doubanScore = movie.douban?.score;
@@ -734,7 +765,9 @@
             <h2 class="modal-title" id="modalTitle">#${escapeHtml(movie.id)} ${escapeHtml(movie.title)}</h2>
             ${movie.original_title ? `<div class="modal-original">${escapeHtml(movie.original_title)}</div>` : ""}
             <div>
-              <span class="badge ${movie.watched ? "badge-watched" : "badge-unwatched"}">${movie.watched ? "已看" : "未看"}</span>
+              ${state.tab === "queries"
+                ? `<span class="badge badge-unwatched">結論：${escapeHtml(movie.conclusion || "未定")}</span>`
+                : `<span class="badge ${movie.watched ? "badge-watched" : "badge-unwatched"}">${escapeHtml(movie.watch_status || (movie.watched ? "看過" : "未看"))}</span>`}
               ${movie.status ? `<span class="badge ${movie.status === "已確認" ? "badge-watched" : "badge-pending"}" style="margin-left:4px;">${escapeHtml(movie.status)}</span>` : ""}
               ${movie.rating ? `<span class="badge badge-rating">★ ${escapeHtml(movie.rating)}</span>` : ""}
             </div>
@@ -759,6 +792,22 @@
               ${doubanDist ? `<div class="douban-dist">${escapeHtml(doubanDist)}</div>` : ""}
               ${movie.other_scores ? `<div class="other-scores">${escapeHtml(movie.other_scores)}</div>` : ""}
             </div>
+          </div>
+        ` : ""}
+
+        ${movie.research_notes ? `
+          <div class="modal-section">
+            <div class="modal-section-title">查詢補充</div>
+            <div class="summary-block">${escapeHtml(movie.research_notes)}</div>
+          </div>
+        ` : ""}
+
+        ${Array.isArray(movie.history) && movie.history.length > 0 ? `
+          <div class="modal-section">
+            <div class="modal-section-title">查詢歷史</div>
+            <ul class="related-list">
+              ${[...movie.history].reverse().map(item => `<li>${escapeHtml(item.date || "-")}｜${escapeHtml(item.question || "")}｜結論：${escapeHtml(item.conclusion || "未定")}${item.ai ? `｜${escapeHtml(item.ai)}` : ""}</li>`).join("")}
+            </ul>
           </div>
         ` : ""}
 
@@ -794,7 +843,7 @@
           </div>
         ` : ""}
 
-        <div class="modal-footer">最後更新：${escapeHtml(movie.updated_at || "-")}</div>
+        <div class="modal-footer">最後更新：${escapeHtml(movie.last_queried_at || movie.updated_at || "-")}</div>
       `;
 
       document.getElementById("modalBackdrop").classList.add("open");
@@ -807,16 +856,16 @@
 
     async function init() {
       try {
-        const res = await fetch(`./movies.jsonl?v=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        state.movies = text
-          .split(/\r?\n/)
-          .map(line => line.trim())
-          .filter(Boolean)
-          .map(line => JSON.parse(line));
+        const parseJsonl = async (path) => {
+          const res = await fetch(`${path}?v=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          return text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => JSON.parse(line));
+        };
+        state.movies = await parseJsonl("./movies.jsonl");
+        try { state.queries = await parseJsonl("./queries.jsonl"); } catch (e) { state.queries = []; }
 
-        renderStats(state.movies);
+        renderStats();
         renderTable();
       } catch (err) {
         document.getElementById("movieTbody").innerHTML = `
@@ -826,6 +875,19 @@
         `;
       }
     }
+
+    document.getElementById("tabGroup").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-tab]");
+      if (!btn) return;
+      document.querySelectorAll("#tabGroup .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.tab = btn.dataset.tab;
+      document.getElementById("filterGroup").style.display = state.tab === "queries" ? "none" : "";
+      document.getElementById("statusHeader").textContent = state.tab === "queries" ? "結論" : "狀態";
+      document.getElementById("updatedHeader").textContent = state.tab === "queries" ? "最近查詢" : "更新";
+      renderStats();
+      renderTable();
+    });
 
     document.getElementById("searchInput").addEventListener("input", e => {
       state.query = e.target.value;

@@ -4,9 +4,10 @@
 
 ## 開工必做
 
-1. 先讀 `README.md` 的「AI 操作與省 Token 規則」並照它做（不整份讀 movies.jsonl、查重、append 新增、同步 titles.txt、日常不改 index.html）。
-2. 若為 git repo，先同步（pull）再開始。
-3. 漸進式載入：只讀任務需要的部分。
+1. 先讀 `README.md` 的「AI 操作與省 Token 規則」與「電影查詢分頁」並照它做（不整份讀 movies.jsonl／queries.jsonl、查重先看 titles.txt／queries.txt、append 新增、同步索引、日常不改 index.html）。
+2. 小華查評價或問值不值得看時，自動在 `queries.jsonl` 記一筆（同一部只留一筆、更新結論並保留 history）；他說想看就自動升級進正式片單設「待看」。任何新增或補充都要更新日期欄位，網頁預設最近更新在最上面。
+3. 若為 git repo，先同步（pull）再開始。
+4. 漸進式載入：只讀任務需要的部分。
 
 ## 通用條款
 
