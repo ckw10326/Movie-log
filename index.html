@@ -710,11 +710,9 @@
       if (state.tab === "queries") {
         const total = state.queries.length;
         const undecided = state.queries.filter(m => m.conclusion === "未定").length;
-        const promoted = state.queries.filter(m => m.conclusion === "已升級").length;
         document.getElementById("stats").innerHTML = `
           <span class="stat-pill">查詢紀錄<strong>${total}</strong></span>
           <span class="stat-pill">未定<strong>${undecided}</strong></span>
-          ${promoted > 0 ? `<span class="stat-pill">已升級<strong>${promoted}</strong></span>` : ""}
         `;
         return;
       }
@@ -991,7 +989,7 @@
           return text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => JSON.parse(line));
         };
         state.movies = await parseJsonl("./movies.jsonl");
-        try { state.queries = await parseJsonl("./queries.jsonl"); } catch (e) { state.queries = []; }
+        try { state.queries = (await parseJsonl("./queries.jsonl")).filter(m => m.conclusion !== "已升級"); } catch (e) { state.queries = []; }
 
         renderStats();
         renderTable();
