@@ -517,6 +517,29 @@
       color: #f5c518;
       white-space: nowrap;
     }
+    .ratio-bar {
+      position: relative;
+      display: inline-block;
+      width: 220px;
+      max-width: 55vw;
+      height: 14px;
+      background: #2a3042;
+      border-radius: 7px;
+      overflow: hidden;
+      vertical-align: middle;
+    }
+    .ratio-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      border-radius: 7px;
+    }
+    .ratio-threshold {
+      position: absolute;
+      left: 60%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: rgba(255,255,255,0.75);
+    }
     .star-value {
       font-size: 1rem;
       font-weight: 700;
@@ -802,13 +825,17 @@
       return `<div class="star-row"><span class="star-label">${escapeHtml(label)}</span><span class="stars" role="img" aria-label="${escapeHtml(label)} ${escapeHtml(display)}"><span>${stars}</span><span class="stars-fill" style="width:${pct}%">${stars}</span></span><span class="star-value">${escapeHtml(display)}</span></div>`;
     }
 
+    function ratioRow(label, pct, color) {
+      return `<div class="star-row"><span class="star-label">${escapeHtml(label)}</span><span class="ratio-bar" role="img" aria-label="${escapeHtml(label)} ${pct}% 好評"><span class="ratio-fill" style="width:${pct}%;background:${color}"></span><span class="ratio-threshold" title="60% 好評門檻"></span></span><span class="star-value">${pct}% 好評</span></div>`;
+    }
+
     function buildStarRows(movie) {
       const rows = [];
       const text = movie.other_scores || "";
       const rt = text.match(/爛番茄(?:影評人?)?\s*(\d+(?:\.\d+)?)\s*%/);
-      if (rt) rows.push(starRow("爛番茄影評", Number(rt[1]) / 10, rt[1] + "% 好評"));
+      if (rt) rows.push(ratioRow("爛番茄影評", Number(rt[1]), "#fa320a"));
       const rtAud = text.match(/(?:驗證觀眾|觀眾)\s*(\d+(?:\.\d+)?)\s*%/);
-      if (rtAud) rows.push(starRow("爛番茄觀眾", Number(rtAud[1]) / 10, rtAud[1] + "% 好評"));
+      if (rtAud) rows.push(ratioRow("爛番茄觀眾", Number(rtAud[1]), "#f5c518"));
       const imdb = text.match(/IMDb\s*(?:約\s*)?(\d+(?:\.\d+)?)/i);
       if (imdb) rows.push(starRow("IMDb", Number(imdb[1]), imdb[1] + " / 10"));
       if (movie.douban?.score != null) {
@@ -864,7 +891,7 @@
             <div class="modal-section-title">平台評價</div>
             <div class="score-box">
               ${starRows}
-              ${starRows.includes("爛番茄") ? `<div style="font-size:0.875rem;color:var(--text-muted);margin-top:4px;">※ 爛番茄的 % 是「好評比例」，不是分數；星星填色只是比例示意。</div>` : ""}
+              ${starRows.includes("爛番茄") ? `<div style="font-size:0.875rem;color:var(--text-muted);margin-top:4px;">※ 爛番茄的 % 是「好評比例」，不是分數，所以用長條呈現（白線＝60% 好評門檻）；星星只用在 IMDb、豆瓣等真正的分數。</div>` : ""}
               ${doubanScore != null ? `
                 <div class="douban-line">
                   <span>豆瓣 ${escapeHtml(doubanScore)}</span>
