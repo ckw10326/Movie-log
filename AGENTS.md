@@ -107,7 +107,7 @@
 |---|---|---|
 | 新增查詢紀錄 | `queries.jsonl` append 一行（id 用取號機 `next_query_id`） | 加一行「查詢」；取號機加一 |
 | 重複查詢 | 更新該筆結論、評價欄位與 `rating_notes`，`history` 加一筆，`last_queried_at` 與 `updated_at` 更新 | 同步該行結論與豆瓣分數 |
-| 升級待看 | 查詢紀錄的片名／原文名／英文名／年份／導演／台灣上映日／海報／評價欄位／`rating_notes`／`research_notes`／`sources` 帶入 `movies.jsonl` 新行（id 用 `next_movie_id`，`watch_status: "待看"`、`watched: false`、`recorded_date` 填當天、`rating_lookup_date` 填原 `last_queried_at`）；查詢紀錄結論改 `已升級`，記 `upgraded_to_movie_id`，保留不刪 | 查詢行改成正式行；取號機加一 |
+| 升級待看 | 查詢紀錄的片名／原文名／英文名／年份／導演／台灣上映日／海報／評價欄位／`rating_notes`／`research_notes`／`sources`／`viewing_platform` 帶入 `movies.jsonl` 新行（id 用 `next_movie_id`，`watch_status: "待看"`、`watched: false`、`recorded_date` 填當天、`rating_lookup_date` 填原 `last_queried_at`）；查詢紀錄結論改 `已升級`，記 `upgraded_to_movie_id`，保留不刪 | 查詢行改成正式行；取號機加一 |
 | 新增正式片單（直接列入待看／看過） | `movies.jsonl` append 一行（id 用 `next_movie_id`） | 加一行「正式」；取號機加一 |
 | 看完／改狀態／改片名或年份／補心得評價 | 只改 `movies.jsonl` 對應 id 那行，更新 `updated_at` | 同步該行有變動的欄位 |
 | 刪除 | 刪資料行 | 刪索引行；取號機不退回 |
@@ -156,6 +156,7 @@
 - `rating_lookup_date`（string）：查評價日期
 - `recorded_date`（string）：記入清單日期
 - `watched_date`（string）：實際觀看日期
+- `viewing_platform`（string）：觀看平台（例如 `"MOD"`、`"Netflix"`、`"電影院"`；多個用「、」分隔）。看過＝在哪個平台看的；待看＝打算／可以在哪個平台看。使用者有訂閱 MOD 與 Netflix，常忘記片子在哪個平台，新增或查詢時他有提到就記下，沒提到可順口問一句，不要猜、不要自行查上架平台填入
 
 ### 查詢紀錄 queries.jsonl（每行 1 個 JSON 物件）
 
@@ -170,7 +171,7 @@
 - `updated_at`（string）：最後更新日期
 - `history`（array）：查詢歷史，每筆 `{"date": "YYYY-MM-DD", "question": "問題摘要（去識別，不逐字存原話）", "conclusion": "未定", "ai": "AI 名稱", "summary": "該次結論摘要"}`
 
-選填：`original_title`、`english_title`、`original_user_title`、`year`、`director`、`taiwan_release_date`、`poster`、`douban`、`platform_scores`、`other_scores`、`rating_notes`、`research_notes`、`sources`（定義同正式片單），以及：
+選填：`original_title`、`english_title`、`original_user_title`、`year`、`director`、`taiwan_release_date`、`poster`、`douban`、`platform_scores`、`other_scores`、`rating_notes`、`research_notes`、`sources`、`viewing_platform`（查詢紀錄＝可以在哪個平台看，其餘定義同正式片單），以及：
 
 - `upgraded_to_movie_id`（number）：升級後對應的正式片單 id
 - `former_movie_id`（number）：舊資料搬移留下的痕跡（該片曾在正式片單的舊 id），只保留、不新寫

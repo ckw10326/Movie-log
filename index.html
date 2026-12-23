@@ -809,7 +809,8 @@
               ${state.tab === "queries"
                 ? `<span class="badge ${m.conclusion === "已升級" ? "badge-watched" : "badge-unwatched"}">${escapeHtml(m.conclusion || "未定")}</span>`
                 : `<span class="badge ${m.watched ? "badge-watched" : "badge-unwatched"}">${escapeHtml(m.watch_status || (m.watched ? "看過" : "未看"))}</span>
-              ${m.status && m.status !== "已確認" ? `<span class="badge badge-pending">${escapeHtml(m.status)}</span>` : ""}`}
+              ${m.status && m.status !== "已確認" ? `<span class="badge badge-pending">${escapeHtml(m.status)}</span>` : ""}
+              ${m.viewing_platform ? `<span class="badge badge-rating">📺 ${escapeHtml(m.viewing_platform)}</span>` : ""}`}
             </td>
             <td class="col-score">
               ${doubanScore != null ? `<span class="score-val">${escapeHtml(doubanScore)}</span>` : `<span class="score-empty">-</span>`}
@@ -883,6 +884,7 @@
             <div class="modal-meta">
               <span>年份：${movie.year ? escapeHtml(movie.year) : "未填"}</span>
               <span>導演：${movie.director ? escapeHtml(movie.director) : "未填"}</span>
+              <span>觀看平台：${movie.viewing_platform ? escapeHtml(movie.viewing_platform) : "未記錄"}</span>
               ${movie.cast ? `<span>主演：${escapeHtml(movie.cast)}</span>` : ""}
             </div>
           </div>
