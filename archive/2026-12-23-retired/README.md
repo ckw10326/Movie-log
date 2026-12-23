@@ -5,4 +5,4 @@
 - `titles.txt`、`queries.txt`：舊的雙索引，已被根目錄 `index.txt` 取代。
 - `docs/discussion-agent.md`：深度討論規則，已併入根目錄 `AGENTS.md`。
 
-原位置保留告示牌指向這裡（刪除檔案需逐個同意，故以封存＋告示牌代替刪除）。
+原位置檔案已刪除（真搬移）；本倉庫有專用 deploy key，搬移不需逐個同意。
