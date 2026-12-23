@@ -1,4 +1,4 @@
-# next_movie_id=20 next_query_id=20
+# next_movie_id=20 next_query_id=29
 正式 | 1 | 在世界的盡頭相遇 | ミーツ・ザ・ワールド / Meets the World | Meets the World | 2025 | 看過 | 豆瓣 7.6
 正式 | 2 | 看見魔鬼 | 악마를 보았다 / I Saw the Devil | I Saw the Devil | 2010 | 看過 | 豆瓣 7.9
 正式 | 3 | 流亡的獨裁者 | The President | The President | 2014 | 看過 | 豆瓣 7.8
@@ -34,3 +34,12 @@
 查詢 | 17 | 後來，有個克里夫 | The Further Mis-Adventures of Cliff Booth | The Further Mis-Adventures of Cliff Booth | 2026 | 未定 | 豆瓣 7.7
 查詢 | 18 | In Waves | In Waves | In Waves | 2026 | 未定 | -
 查詢 | 19 | Proxies | En nombre de otro | Proxies | 2026 | 未定 | 豆瓣 8.5
+查詢 | 20 | 國寶 | 国宝（Kokuhō） | Kokuho / National Treasure | 2025 | 未定 | 豆瓣 7.7
+查詢 | 21 | 王命之徒 | 왕과 사는 남자 | The King's Warden | 2026 | 未定 | 豆瓣 7.5
+查詢 | 22 | 極限返航 | Project Hail Mary | Project Hail Mary | 2026 | 未定 | 豆瓣 8.6
+查詢 | 23 | 冠軍之路 | 冠軍之路 | HERO! HITO! | 2026 | 未定 | -
+查詢 | 24 | 捕風追影 | 捕风追影 | The Shadow's Edge | 2025 | 未定 | 豆瓣 8.1
+查詢 | 25 | 家弒服務 | The Housemaid | The Housemaid | 2025 | 未定 | 豆瓣 7.1
+查詢 | 26 | 寒戰1994 | 寒戰1994 | Cold War 1994 | 2026 | 未定 | 豆瓣 7.1
+查詢 | 27 | 屍速禁區 | 군체 | Colony | 2026 | 未定 | 豆瓣 6.4
+查詢 | 28 | 電影版女王偵訊室 THE FINAL | 劇場版 緊急取調室 THE FINAL | Emergency Interrogation Room: The Final | 2025 | 未定 | 豆瓣 7.0
