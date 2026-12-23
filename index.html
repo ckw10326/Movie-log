@@ -890,6 +890,13 @@
           </div>
         </div>
 
+        ${movie.synopsis ? `
+          <div class="modal-section">
+            <div class="modal-section-title">劇情簡介</div>
+            <div class="summary-block">${escapeHtml(movie.synopsis)}</div>
+          </div>
+        ` : ""}
+
         ${hasScoreBox ? `
           <div class="modal-section">
             <div class="modal-section-title">平台評價</div>

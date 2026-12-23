@@ -144,6 +144,7 @@
 - `user_recollection`（string）：使用者的劇情回憶原話
 - `user_notes`（string）：使用者的觀後心得
 - `summary`（string）：AI 整理的討論重點
+- `synopsis`（string）：劇情簡介（100–180 字，不爆雷結局）。新增正式片單與查詢紀錄時必填，海報也必填（公開可直連圖片 URL，優先 Wikimedia／TMDB；真的找不到才省略並在 research_notes 說明）——使用者點開詳情要能看到海報與劇情，不能只有評價
 - `plot_outline`（string）：結構化故事整理（網頁彈窗預設摺疊）
 - `related_movies`（array）：跨片連結，字串陣列，每句推薦一部並說明理由
 - `poster`（string）：海報圖片網址（僅於彈窗開啟時載入）
@@ -171,7 +172,7 @@
 - `updated_at`（string）：最後更新日期
 - `history`（array）：查詢歷史，每筆 `{"date": "YYYY-MM-DD", "question": "問題摘要（去識別，不逐字存原話）", "conclusion": "未定", "ai": "AI 名稱", "summary": "該次結論摘要"}`
 
-選填：`original_title`、`english_title`、`original_user_title`、`year`、`director`、`taiwan_release_date`、`poster`、`douban`、`platform_scores`、`other_scores`、`rating_notes`、`research_notes`、`sources`、`viewing_platform`（查詢紀錄＝可以在哪個平台看，其餘定義同正式片單），以及：
+選填：`original_title`、`english_title`、`original_user_title`、`year`、`director`、`taiwan_release_date`、`poster`、`douban`、`platform_scores`、`other_scores`、`rating_notes`、`research_notes`、`sources`、`viewing_platform`、`synopsis`（查詢紀錄＝可以在哪個平台看，其餘定義同正式片單），以及：
 
 - `upgraded_to_movie_id`（number）：升級後對應的正式片單 id
 - `former_movie_id`（number）：舊資料搬移留下的痕跡（該片曾在正式片單的舊 id），只保留、不新寫
