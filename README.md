@@ -58,6 +58,14 @@
 - `plot_outline`（string | null，選填）：結構化故事整理（於網頁彈窗預設摺疊）
 - `poster`（string | null，選填）：電影海報圖片網址（僅於彈窗開啟時載入）
 - `updated_at`（string）：最後更新日期（`YYYY-MM-DD`）
+- `watch_status`（string，選填）：觀看狀態，只能是 `看過`、`待看`、`只查過評分` 三種之一（`watched` 布林值保留給網頁相容，兩者須一致：看過＝true，其餘＝false）
+- `original_user_title`（string，選填）：小華當初口述的名字（可能有口誤，要留下來）
+- `english_title`（string，選填）：英文片名
+- `taiwan_release_date`（string，選填）：台灣上映日
+- `user_recollection`（string，選填）：小華的劇情回憶（原話，一個字不能改，不得與機器人補充混在一起）
+- `research_notes`（string，選填）：機器人查證補充的說明（不是小華說的話）
+- `sources`（string，選填）：評價與資料來源連結
+- `rating_lookup_date`／`recorded_date`／`watched_date`（string，選填）：查評價日期／記入清單日期／實際觀看日期（不知道就省略，不要拿記錄日期填觀看日期）
 
 ---
 
@@ -81,6 +89,13 @@
 
 - `README.md`：本說明書（AI 交接規則、網頁省 Token 規範與資料欄位規格）。
 - `docs/discussion-agent.md`：深度討論視窗的 AI 工作定位與結尾可複製輸出範本。
-- `titles.txt`：極簡片單索引（格式：`id | 片名 | 年份 | 是否看過 | 豆瓣分數`）。
+- `titles.txt`：極簡片單索引（格式：`id | 片名 | 年份 | 觀看狀態 | 豆瓣分數`）。
 - `movies.jsonl`：完整電影資料庫（每行 1 部電影的 JSON 物件）。
 - `index.html`：GitHub Pages 個人電影牆前端頁面（自動讀取 `movies.jsonl`，緊湊表格＋彈窗詳情）。
+
+---
+
+## 資料來源與合併紀錄
+
+- 本倉庫是電影紀錄的唯一正式資料來源（2026-12-23 小華決定）。`xuanhua-share` 的 `movies/` 是舊副本，不再更新；其獨有內容（《茲山魚譜》、缺漏年份／導演、詳細其他平台評價、來源、口述原名、台灣上映日、三種觀看狀態、劇情回憶）已於 2026-12-23 完整搬移進本倉庫，狀態與心得衝突處以本倉庫較新資料為準。
+- 未來新增或修改電影，一律寫本倉庫，不要再寫 `xuanhua-share/movies/`。
