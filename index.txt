@@ -20,18 +20,18 @@
 查詢 | 2 | 想見你的愛 | きみの瞳が問いかけている | Your Eyes Tell | 2020 | 未定 | 豆瓣 7.4
 查詢 | 3 | 沙丘：第三部 | Dune: Part Three | Dune: Part Three | 2026 | 未定 | -
 查詢 | 4 | Don't Say Good Luck | Don't Say Good Luck | Don't Say Good Luck | 2026 | 未定 | -
-查詢 | 5 | 劇場版物怪：第3章：蛇神 | Mononoke the Movie: Chapter III – The Curse of the Serpent | Mononoke the Movie: Chapter III – The Curse of the Serpent | 2026 | 未定 | -
-查詢 | 6 | 陽光女子合唱團 | - | - | - | 未定 | -
-查詢 | 7 | 東京教父 | Tokyo Godfathers | Tokyo Godfathers | 2003 | 未定 | -
-查詢 | 8 | 人性本獸 | - | - | - | 未定 | -
-查詢 | 9 | 假如愛有如果 | Possible Love | Possible Love | 2026 | 未定 | -
-查詢 | 10 | 絕命終結站：血脈 | Final Destination: Bloodlines | Final Destination: Bloodlines | 2025 | 未定 | -
-查詢 | 11 | 黑白線人 | - | - | 2025 | 未定 | -
-查詢 | 12 | 遺落戰境 | Oblivion | Oblivion | 2013 | 未定 | -
-查詢 | 13 | 大說謊家 | Liar Liar | Liar Liar | 1997 | 未定 | -
-查詢 | 14 | 蚊子盃：最後一役 | The Mosquito Bowl | The Mosquito Bowl | 2026 | 未定 | -
-查詢 | 15 | La Bola Negra | La Bola Negra | La Bola Negra | 2026 | 未定 | -
-查詢 | 16 | 雷岡恩：黑暗星城 | Ray Gunn | Ray Gunn | 2026 | 未定 | -
-查詢 | 17 | 後來，有個克里夫 | The Further Mis-Adventures of Cliff Booth | The Further Mis-Adventures of Cliff Booth | 2026 | 未定 | -
+查詢 | 5 | 劇場版物怪：第3章：蛇神 | 劇場版モノノ怪 第三章 蛇神 | Mononoke the Movie: Chapter III – The Curse of the Serpent | 2026 | 未定 | 豆瓣 7.1
+查詢 | 6 | 陽光女子合唱團 | 陽光女子合唱團 | Sunshine Women's Choir | 2025 | 未定 | 豆瓣 7.3
+查詢 | 7 | 東京教父 | 東京ゴッドファーザーズ | Tokyo Godfathers | 2003 | 未定 | 豆瓣 9.0
+查詢 | 8 | 人性本獸 | Animals | Animals | 2026 | 未定 | 豆瓣 5.8
+查詢 | 9 | 假如愛有如果 | 가능한 사랑 | Possible Love | 2026 | 未定 | 豆瓣 8.6
+查詢 | 10 | 絕命終結站：血脈 | Final Destination: Bloodlines | Final Destination: Bloodlines | 2025 | 未定 | 豆瓣 6.9
+查詢 | 11 | 黑白線人 | 야당 | Yadang: The Snitch | 2025 | 未定 | 豆瓣 6.7
+查詢 | 12 | 遺落戰境 | Oblivion | Oblivion | 2013 | 未定 | 豆瓣 7.1
+查詢 | 13 | 大說謊家 | Liar Liar | Liar Liar | 1997 | 未定 | 豆瓣 7.8
+查詢 | 14 | 蚊子盃：最後一役 | The Mosquito Bowl | The Mosquito Bowl | 2026 | 未定 | 豆瓣 7.3
+查詢 | 15 | La Bola Negra | La bola negra | The Black Ball | 2026 | 未定 | 豆瓣 8.7
+查詢 | 16 | 雷岡恩：黑暗星城 | Ray Gunn | Ray Gunn | 2026 | 未定 | 豆瓣 7.4
+查詢 | 17 | 後來，有個克里夫 | The Further Mis-Adventures of Cliff Booth | The Further Mis-Adventures of Cliff Booth | 2026 | 未定 | 豆瓣 7.7
 查詢 | 18 | In Waves | In Waves | In Waves | 2026 | 未定 | -
-查詢 | 19 | Proxies | Proxies | Proxies | 2026 | 未定 | -
+查詢 | 19 | Proxies | En nombre de otro | Proxies | 2026 | 未定 | 豆瓣 8.5
