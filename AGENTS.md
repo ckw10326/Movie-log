@@ -75,7 +75,7 @@
 ### 查完問一句
 
 - 查完評價，結尾只問一句：「要記錄查詢、列入待看、還是不用？」使用者回「記錄」就進查詢紀錄、回「待看」就進正式片單、回「不用」或沒回（直接聊下一件事）就什麼都不寫。
-- 使用者一開始就講明了（「查完幫我記下來」「我想看這部」「不要記錄」），就照做、不再多問。
+- 使用者一開始就講明了，就照做、不再多問。目的地對照：「查完記下來／記錄查詢」＝查詢紀錄「未定」；「我想看／列入待看」＝正式片單「待看」；「我看過了」＝正式片單「看過」；「不要記錄」＝不寫。
 - 閒聊提到片名不記、不問。
 
 ## 狀態流程
@@ -108,6 +108,7 @@
 |---|---|---|
 | 新增查詢紀錄 | `queries.jsonl` append 一行（id 用取號機 `next_query_id`） | 加一行「查詢」；取號機加一 |
 | 重複查詢 | 更新該筆結論、評價欄位與 `rating_notes`，`history` 加一筆，`last_queried_at` 與 `updated_at` 更新 | 同步該行結論與豆瓣分數 |
+| 升級看過（查詢紀錄直接看完） | 同「升級待看」帶入欄位，但 `watch_status: "看過"`、`watched: true`、`watched_date` 填實際觀看日期（知道才填）、`viewing_platform` 改填實際觀看平台（覆蓋原「可以在哪看」的值，不並列）；查詢紀錄 `history` append 一筆看完紀錄，結論改 `已升級`、記 `upgraded_to_movie_id`，保留不刪 | 查詢行改成正式行（狀態看過）；取號機加一 |
 | 升級待看 | 查詢紀錄的片名／原文名／英文名／年份／導演／台灣上映日／海報／`synopsis`／評價欄位／`rating_notes`／`research_notes`／`sources`／`viewing_platform` 帶入 `movies.jsonl` 新行（id 用 `next_movie_id`，`watch_status: "待看"`、`watched: false`、`recorded_date` 填當天、`rating_lookup_date` 填原 `last_queried_at`）；查詢紀錄結論改 `已升級`，記 `upgraded_to_movie_id`，保留不刪 | 查詢行改成正式行；取號機加一 |
 | 新增正式片單（直接列入待看／看過） | `movies.jsonl` append 一行（id 用 `next_movie_id`） | 加一行「正式」；取號機加一 |
 | 看完／改狀態／改片名或年份／補心得評價 | 只改 `movies.jsonl` 對應 id 那行，更新 `updated_at` | 同步該行有變動的欄位 |
@@ -131,8 +132,8 @@
 - `watch_status`（string）：`看過` 或 `待看`
 - `watched`（boolean）：與 `watch_status` 一致（看過＝`true`，待看＝`false`）
 - `updated_at`（string）：最後更新日期
-- `synopsis`（string）：劇情簡介（定義見選填表；新增時必填，舊紀錄缺的順手補）
-- `poster`（string）：海報圖片網址（新增時必填，真的找不到才省略並在 `research_notes` 說明、回報使用者）
+- `synopsis`（string）：劇情簡介（100–180 字，不爆雷結局，自己改寫不複製來源原文；新增時必填，舊紀錄缺的順手補）——使用者點開詳情要能看到海報與劇情，不能只有評價
+- `poster`（string）：海報圖片網址（僅於彈窗開啟時載入；公開可直連 URL，優先 Wikimedia／TMDB，來源見「海報與劇情簡介」章節；新增時必填，真的找不到才省略並在 `research_notes` 說明、回報使用者）
 
 選填：
 
@@ -147,10 +148,8 @@
 - `user_recollection`（string）：使用者的劇情回憶原話
 - `user_notes`（string）：使用者的觀後心得
 - `summary`（string）：AI 整理的討論重點
-- `synopsis`（string）：劇情簡介（100–180 字，不爆雷結局，自己改寫不複製來源原文）。新增正式片單與查詢紀錄時必填——使用者點開詳情要能看到海報與劇情，不能只有評價
 - `plot_outline`（string）：結構化故事整理（網頁彈窗預設摺疊）
 - `related_movies`（array）：跨片連結，字串陣列，每句推薦一部並說明理由
-- `poster`（string）：海報圖片網址（僅於彈窗開啟時載入；公開可直連 URL，優先 Wikimedia／TMDB，來源見「海報」章節）
 - `douban`（object）：`{"score": 8.0, "votes": 140000, "dist": "5星…%", "url": "https://movie.douban.com/subject/…", "short_comments": 1234}`；未開分時 `score: null`，其餘子欄位知道才填
 - `platform_scores`（object）：結構化平台分數，見下
 - `other_scores`（string）：一行文字摘要給人看（各平台分數＋人數）
@@ -225,7 +224,7 @@
 
 - `index.html` 是純前端頁面，瀏覽器直接 `fetch` 兩份 jsonl 渲染，不需 build 腳本。**日常新增或修改電影不改 `index.html`**，網頁會自動讀新資料。
 - **日常寫入不問網頁是否調整。** 只有出現新欄位、版面真的需要調整，或使用者主動提起版面時，才提出來討論。
-- 電影查詢分頁只放還沒看、還沒決定的電影，方便找不到片時快速挑。已升級（列入待看或看過）的查詢紀錄**不在查詢分頁顯示**（資料保留在 `queries.jsonl` 供查重與歷史，網頁載入時濾掉）；看過的電影只出現在電影紀錄。
+- 電影查詢分頁只放還沒看、還沒決定的電影，方便找不到片時快速挑。已升級（列入待看或看過）與「不想看」的查詢紀錄**不在查詢分頁顯示**（資料保留在 `queries.jsonl` 供查重與歷史，網頁載入時濾掉）；查詢分頁只留「未定」，看過的電影只出現在電影紀錄。
 - 兩個分頁（電影紀錄／電影查詢）都預設**最近更新在最上面**（電影紀錄依 `updated_at`、電影查詢依 `last_queried_at`，同日以 id 新到舊）；其他排序（豆瓣分數、年份、編號）保留為選項，預設不得改回舊到新。
 - 主畫面維持表格格式，字體至少 15px，**不顯示海報縮圖與長篇內容**。
 - 詳情彈窗正文 16px；`rating_notes` 以「結論：」開頭的第一段以 18px 粗體加底色突出顯示；`research_notes` 在評價筆記之後分開顯示。
