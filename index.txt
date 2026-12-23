@@ -1,4 +1,4 @@
-# next_movie_id=24 next_query_id=29
+# next_movie_id=24 next_query_id=77
 正式 | 1 | 在世界的盡頭相遇 | ミーツ・ザ・ワールド / Meets the World | Meets the World | 2025 | 看過 | 豆瓣 7.6
 正式 | 2 | 看見魔鬼 | 악마를 보았다 / I Saw the Devil | I Saw the Devil | 2010 | 看過 | 豆瓣 7.9
 正式 | 3 | 流亡的獨裁者 | The President | The President | 2014 | 看過 | 豆瓣 7.8
@@ -43,3 +43,51 @@
 查詢 | 24 | 捕風追影 | 捕风追影 | The Shadow's Edge | 2025 | 未定 | 豆瓣 8.1
 查詢 | 26 | 寒戰1994 | 寒戰1994 | Cold War 1994 | 2026 | 未定 | 豆瓣 7.1
 查詢 | 28 | 電影版女王偵訊室 THE FINAL | 劇場版 緊急取調室 THE FINAL | Emergency Interrogation Room: The Final | 2025 | 未定 | 豆瓣 7.0
+查詢 | 29 | 沙丘 | Dune | Dune | 2021 | 未定 | 豆瓣 7.7
+查詢 | 30 | 靈魂急轉彎 | Soul | Soul | 2020 | 未定 | 豆瓣 9.0
+查詢 | 31 | 天能 | Tenet | Tenet | 2020 | 未定 | 豆瓣 7.8
+查詢 | 32 | 逃出摩加迪休 | 모가디슈 | Escape from Mogadishu | 2021 | 未定 | -
+查詢 | 33 | 親愛的房客 | 親愛的房客 | Dear Tenant | 2020 | 未定 | 豆瓣 7.6
+查詢 | 34 | 無聲 | 無聲 | The Silent Forest | 2020 | 未定 | 豆瓣 7.7
+查詢 | 35 | 消失的情人節 | 消失的情人節 | My Missing Valentine | 2020 | 未定 | 豆瓣 7.3
+查詢 | 36 | 醉好的時光 | Druk | Another Round | 2020 | 未定 | -
+查詢 | 37 | 拆彈專家2 | 拆彈專家2 | Shock Wave 2 | 2020 | 未定 | 豆瓣 7.4
+查詢 | 38 | 尚氣與十環傳奇 | Shang-Chi and the Legend of the Ten Rings | Shang-Chi and the Legend of the Ten Rings | 2021 | 未定 | 豆瓣 6.0
+查詢 | 39 | 媽的多重宇宙 | Everything Everywhere All at Once | Everything Everywhere All at Once | 2022 | 未定 | 豆瓣 7.7
+查詢 | 40 | 捍衛戰士：獨行俠 | Top Gun: Maverick | Top Gun: Maverick | 2022 | 未定 | 豆瓣 8.4
+查詢 | 41 | 嬰兒轉運站 | 브로커 | Broker | 2022 | 未定 | -
+查詢 | 42 | 犯罪都市2 | 범죄도시2 | The Roundup | 2022 | 未定 | -
+查詢 | 43 | 奇異博士2：失控多重宇宙 | Doctor Strange in the Multiverse of Madness | Doctor Strange in the Multiverse of Madness | 2022 | 未定 | 豆瓣 6.3
+查詢 | 44 | 劇場版 咒術迴戰 0 | 劇場版 呪術廻戦 0 | Jujutsu Kaisen 0: The Movie | 2021 | 未定 | -
+查詢 | 45 | 超吉任務 | The Unbearable Weight of Massive Talent | The Unbearable Weight of Massive Talent | 2022 | 未定 | -
+查詢 | 46 | 在車上 | ドライブ・マイ・カー | Drive My Car | 2021 | 未定 | -
+查詢 | 47 | 失落謎城 | The Lost City | The Lost City | 2022 | 未定 | -
+查詢 | 48 | 唐頓莊園：全新世代 | Downton Abbey: A New Era | Downton Abbey: A New Era | 2022 | 未定 | -
+查詢 | 49 | 捍衛任務4 | John Wick: Chapter 4 | John Wick: Chapter 4 | 2023 | 未定 | -
+查詢 | 50 | 蜘蛛人：穿越新宇宙 | Spider-Man: Across the Spider-Verse | Spider-Man: Across the Spider-Verse | 2023 | 未定 | 豆瓣 8.8
+查詢 | 51 | 鈴芽之旅 | すずめの戸締まり | Suzume | 2022 | 未定 | -
+查詢 | 52 | 絕地營救 | Guy Ritchie's The Covenant | Guy Ritchie's The Covenant | 2023 | 未定 | -
+查詢 | 53 | 迫降危機 | Plane | Plane | 2023 | 未定 | -
+查詢 | 54 | 名偵探柯南：萬聖節的新娘 | 名探偵コナン ハロウィンの花嫁 | Detective Conan: The Bride of Halloween | 2022 | 未定 | -
+查詢 | 55 | 本日公休 | 本日公休 | Day Off | 2023 | 未定 | 豆瓣 8.2
+查詢 | 56 | 哈勇家 | 哈勇家 | GAGA | 2022 | 未定 | -
+查詢 | 57 | 破墓 | 파묘 | Exhuma | 2024 | 未定 | 豆瓣 7.1
+查詢 | 58 | 怪物 | 怪物 | Monster | 2023 | 未定 | 豆瓣 8.6
+查詢 | 59 | 我的完美日常 | PERFECT DAYS（パーフェクト・デイズ） | Perfect Days | 2023 | 未定 | -
+查詢 | 60 | 沙丘：第二部 | Dune: Part Two | Dune: Part Two | 2024 | 未定 | 豆瓣 8.1
+查詢 | 61 | 12.12：首爾之春 | 서울의 봄 | 12.12: The Day | 2023 | 未定 | -
+查詢 | 62 | 夢行者保羅 | Dream Scenario | Dream Scenario | 2023 | 未定 | -
+查詢 | 63 | 老狐狸 | 老狐狸 | Old Fox | 2023 | 未定 | 豆瓣 8.1
+查詢 | 64 | 九龍城寨之圍城 | 九龍城寨之圍城 | Twilight of the Warriors: Walled In | 2024 | 未定 | -
+查詢 | 65 | 芙莉歐莎：瘋狂麥斯傳奇篇章 | Furiosa: A Mad Max Saga | Furiosa: A Mad Max Saga | 2024 | 未定 | -
+查詢 | 66 | 絕地逃生 | 탈주 | Escape | 2024 | 未定 | -
+查詢 | 67 | 喵的奇幻漂流 | Straume | Flow | 2024 | 未定 | -
+查詢 | 68 | 荒野機器人 | The Wild Robot | The Wild Robot | 2024 | 未定 | 豆瓣 8.0
+查詢 | 69 | 魔法壞女巫 | Wicked | Wicked | 2024 | 未定 | -
+查詢 | 70 | 超人 | Superman | Superman | 2025 | 未定 | -
+查詢 | 71 | 壞蛋聯盟2 | The Bad Guys 2 | The Bad Guys 2 | 2025 | 未定 | 豆瓣 7.6
+查詢 | 72 | 捍衛任務：復仇芭蕾 | Ballerina | From the World of John Wick: Ballerina | 2025 | 未定 | -
+查詢 | 73 | 大競走 | The Long Walk | The Long Walk | 2025 | 未定 | -
+查詢 | 74 | 焚城 | 焚城 | Cesium Fallout | 2024 | 未定 | 豆瓣 7.2
+查詢 | 75 | LAST MILE：全面引爆 | ラストマイル | Last Mile | 2024 | 未定 | -
+查詢 | 76 | 微笑2 | Smile 2 | Smile 2 | 2024 | 未定 | -
