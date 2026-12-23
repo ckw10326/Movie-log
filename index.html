@@ -752,6 +752,7 @@
           m.summary,
           m.other_scores,
           m.conclusion,
+          m.rating_notes,
           m.research_notes
         ]
           .filter(Boolean)
@@ -831,22 +832,23 @@
 
     function buildStarRows(movie) {
       const rows = [];
+      const ps = movie.platform_scores || {};
       const text = movie.other_scores || "";
-      const rt = text.match(/爛番茄(?:影評人?)?\s*(\d+(?:\.\d+)?)\s*%/);
-      if (rt) rows.push(ratioRow("爛番茄影評", Number(rt[1]), "#fa320a"));
-      const rtAud = text.match(/(?:驗證觀眾|觀眾)\s*(\d+(?:\.\d+)?)\s*%/);
-      if (rtAud) rows.push(ratioRow("爛番茄觀眾", Number(rtAud[1]), "#f5c518"));
-      const imdb = text.match(/IMDb\s*(?:約\s*)?(\d+(?:\.\d+)?)/i);
-      if (imdb) rows.push(starRow("IMDb", Number(imdb[1]), imdb[1] + " / 10"));
+      const rtC = ps.rotten_tomatoes_critics?.percent ?? text.match(/爛番茄(?:影評人?)?\s*(\d+(?:\.\d+)?)\s*%/)?.[1];
+      if (rtC != null) rows.push(ratioRow("爛番茄影評", Number(rtC), "#fa320a"));
+      const rtA = ps.rotten_tomatoes_audience?.percent ?? text.match(/(?:驗證觀眾|觀眾)\s*(\d+(?:\.\d+)?)\s*%/)?.[1];
+      if (rtA != null) rows.push(ratioRow("爛番茄觀眾", Number(rtA), "#f5c518"));
+      const imdb = ps.imdb?.score ?? text.match(/IMDb\s*(?:約\s*)?(\d+(?:\.\d+)?)/i)?.[1];
+      if (imdb != null) rows.push(starRow("IMDb", Number(imdb), imdb + " / 10"));
       if (movie.douban?.score != null) {
         rows.push(starRow("豆瓣", Number(movie.douban.score), movie.douban.score + " / 10"));
-      } else if (text.includes("豆瓣未開分")) {
+      } else if (movie.douban || text.includes("豆瓣未開分")) {
         rows.push(starRow("豆瓣", 0, "未開分"));
       }
-      const lb = text.match(/Letterboxd\s*(?:約\s*)?(\d+(?:\.\d+)?)/i);
-      if (lb) rows.push(starRow("Letterboxd", Number(lb[1]) * 2, lb[1] + " / 5"));
-      const mc = text.match(/Metacritic\s*(\d+(?:\.\d+)?)/i);
-      if (mc) rows.push(starRow("Metacritic", Number(mc[1]) / 10, mc[1] + " / 100"));
+      const lb = ps.letterboxd?.score ?? text.match(/Letterboxd\s*(?:約\s*)?(\d+(?:\.\d+)?)/i)?.[1];
+      if (lb != null) rows.push(starRow("Letterboxd", Number(lb) * 2, lb + " / 5"));
+      const mc = ps.metacritic?.score ?? text.match(/Metacritic\s*(\d+(?:\.\d+)?)/i)?.[1];
+      if (mc != null) rows.push(starRow("Metacritic", Number(mc) / 10, mc + " / 100"));
       return rows.join("");
     }
 
@@ -857,12 +859,12 @@
       const doubanScore = movie.douban?.score;
       const doubanVotes = movie.douban?.votes;
       const doubanDist = movie.douban?.dist;
-      const hasScoreBox = doubanScore != null || movie.other_scores;
+      const hasScoreBox = doubanScore != null || movie.other_scores || movie.platform_scores;
       const starRows = buildStarRows(movie);
-      const notes = movie.research_notes || "";
-      const conclusionSplit = notes.startsWith("結論：") ? notes.split(/\n\n+/) : null;
+      const ratingNotes = movie.rating_notes || "";
+      const conclusionSplit = ratingNotes.startsWith("結論：") ? ratingNotes.split(/\n\n+/) : null;
       const conclusionText = conclusionSplit ? conclusionSplit[0] : "";
-      const notesRest = conclusionSplit ? conclusionSplit.slice(1).join("\n\n") : notes;
+      const ratingRest = conclusionSplit ? conclusionSplit.slice(1).join("\n\n") : ratingNotes;
 
       document.getElementById("modalContent").innerHTML = `
         <button class="modal-close" id="modalCloseBtn" aria-label="關閉">×</button>
@@ -904,11 +906,18 @@
           </div>
         ` : ""}
 
+        ${movie.rating_notes ? `
+          <div class="modal-section">
+            <div class="modal-section-title">評價筆記</div>
+            ${conclusionText ? `<div class="conclusion-block">${escapeHtml(conclusionText)}</div>` : ""}
+            ${ratingRest ? `<div class="summary-block">${escapeHtml(ratingRest)}</div>` : ""}
+          </div>
+        ` : ""}
+
         ${movie.research_notes ? `
           <div class="modal-section">
-            <div class="modal-section-title">查詢補充</div>
-            ${conclusionText ? `<div class="conclusion-block">${escapeHtml(conclusionText)}</div>` : ""}
-            ${notesRest ? `<div class="summary-block">${escapeHtml(notesRest)}</div>` : ""}
+            <div class="modal-section-title">補充筆記</div>
+            <div class="summary-block">${escapeHtml(movie.research_notes)}</div>
           </div>
         ` : ""}
 
